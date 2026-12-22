@@ -13,21 +13,25 @@ function App() {
     duration: 12,
   });
 
-  // Updates the specific input field that changed while preserving the others
-  function handleChange(inputIdentifier, newValue) {
-    setUserInput((prevUserInput) => {
-      return {
-        ...prevUserInput,
-        [inputIdentifier]: +newValue, // '+' converts the string input to a number
-      };
-    });
-  }
+  // Updates the userInput state object when any of the four input fields change
+  function handleChange(name, value) {
+        setUserInput((previousInput) => {
+            const updatedInput = {...previousInput};
+            updatedInput[name] = Number(value);
+            return updatedInput;
+        });
+    }
 
   return (
     <>
       <Header />
-      <UserInput userInput={userInput} onChange={handleChange} />
-      <Results />
+            <UserInput userInput={userInput} onChange={handleChange} />
+
+            {userInput.duration < 1 ? (
+                <p className="center">Please enter a valid duration.</p>
+            ) : (
+                <Results userInput={userInput} />
+            )}
     </>
   );
 }

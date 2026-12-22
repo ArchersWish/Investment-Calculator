@@ -1,5 +1,8 @@
+import {calculateInvestmentResults, formatter} from "./util/investment.js";
 // Displays the results table layout with column headers
-export default function Results() {
+export default function Results({ userInput }) {
+  const results = calculateInvestmentResults(userInput);
+
   return (
     <table id="result">
       {/* Table column headers */}
@@ -12,8 +15,25 @@ export default function Results() {
           <th>Invested Capital</th>
         </tr>
       </thead>
-      {/* Yearly calculated rows will be added in a later step */}
-      <tbody></tbody>
+      
+      <tbody>
+                {results.map((data) => {
+                    const capital = userInput.initialInvestment +
+                        userInput.annualInvestment * data.year;
+
+                    const interest = data.valueEndOfYear - capital;
+
+                    return (
+                        <tr key={data.year}>
+                            <td>{data.year}</td>
+                            <td>{formatter.format(data.valueEndOfYear)}</td>
+                            <td>{formatter.format(data.interest)}</td>
+                            <td>{formatter.format(interest)}</td>
+                            <td>{formatter.format(capital)}</td>
+                        </tr>
+                    );
+                })}
+            </tbody>
     </table>
   );
 }
