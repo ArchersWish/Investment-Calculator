@@ -1,7 +1,16 @@
+import Header from './Header.jsx';
+import UserInput from './UserInput.jsx';
+import Results from './Results.jsx';
+
+// Root component that renders the Header, UserInput, and Results layout
 function App() {
   return (
-    <h1>React Investment Calculator</h1>
-  )
+    <>
+      <Header />
+      <UserInput />
+      <Results />
+    </>
+  );
 }
 
-export default App
+export default App;
